@@ -1,48 +1,82 @@
-# Problem
+# Algorithm for Sentence Reader
 
-     reading a sentence.
+Simple algorithm that reads a sentence and reports the number of characters, words, and vowels it contains. Processing stops at the first terminating period (`.`).
 
-# Algorithm Sentence_Reader
+## Problem
 
-# VAR
+Read a sentence (terminated by a point) and compute:
 
-    char,words,vowels : INTEGER;
+- Length of the sentence (characters before the terminating `.`)
+- Total number of words
+- Number of vowels (a, e, i, o, u)
 
-# BEGIN
+## Algorithm (pseudocode)
 
-     // Enter a sentence that ends with a point. //
+Algorithm: Sentence_Analysis
 
-## char = 0
+Input:
+sentence : STRING // expected to contain a terminating '.' but algorithm stops at first '.'
 
-## words = 1
+Output:
+charCount, wordCount, vowelCount : INTEGER
 
-## vowels = 0
+BEGIN
+// Handle empty input
+If sentence is empty or contains only whitespace then
+RETURN (0, 0, 0)
+EndIf
 
-## For each character c in sentence do
+charCount = 0
+wordCount = 0
+vowelCount = 0
+inWord = FALSE
 
-     char = char + 1
+For each character c in sentence do
+// stop at the first period
+If c = '.' then
+Break
+EndIf
 
-         If c = ' ' then
-         words = words + 1
-     EndIf
+    // count every character before the terminating period
+    charCount = charCount + 1
 
-## If c = 'a' or c = 'e' or c = 'i' or c = 'o' or c = 'u' or
+    // detect words as contiguous alphanumeric sequences
+    If isAlnum(c) then
+      If inWord = FALSE then
+        wordCount = wordCount + 1
+        inWord = TRUE
+      EndIf
+    Else
+      inWord = FALSE
+    EndIf
 
-           c = 'A' or c = 'E' or c = 'I' or c = 'O' or c = 'U' then
-           vowels = vowels + 1
-     EndIf
+    // count vowels (letters only, case-insensitive)
+    If isLetter(c) then
+      lc = toLower(c)
+      If lc = 'a' OR lc = 'e' OR lc = 'i' OR lc = 'o' OR lc = 'u' then
+        vowelCount = vowelCount + 1
+      EndIf
+    EndIf
 
 EndFor
 
-## "The length of the sentence is" char
+RETURN (charCount, wordCount, vowelCount)
+END
 
-## "The number of words is" words
+## Examples
 
-## "The number of vowels is" vowels
+- Input: `Hello, world.`
 
-# END
+  - charCount = 12 (includes comma and space)
+  - wordCount = 2
+  - vowelCount = 3 (e, o, o)
 
-# License
+- Input: ` This  is  spaced.`
+  - charCount = 15 (counts spaces before the '.')
+  - wordCount = 3
+  - vowelCount = 4
+
+## License
 
 Copyright <2025> <Abel>
 
@@ -50,4 +84,4 @@ Permission is hereby granted, free of charge, to any person obtaining a copy of 
 
 The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
 
-THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE..
